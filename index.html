@@ -204,6 +204,14 @@
   /* ---------- 직구 · 소품 카드 ---------- */
   #lamp { scroll-margin-top: 64px; }
 
+  /* 카드 맨 위 실물 사진 */
+  .lamp-photo {
+    margin: 0 0 14px; overflow: hidden;
+    border: 2px solid #2c2825; border-radius: 12px;
+    background: #f9f7f2;
+  }
+  .lamp-photo img { display: block; width: 100%; height: auto; }
+
   .lamp-tip {
     display: flex; gap: 8px; align-items: flex-start;
     background: #f9f7f2; border: 1.5px solid #e2dbcf; border-radius: 10px;
@@ -448,6 +456,11 @@
 
     <!-- 첫 카드: 리락쿠마 열기구 램프 (バルーンライト) -->
     <div class="card" id="lamp">
+      <div class="lamp-photo">
+        <img src="./rilakkuma_lamp_thumb.jpg?v=1"
+             alt="노란색·주황색 리락쿠마 열기구 램프 두 개를 나란히 놓은 실물 사진"
+             width="1080" height="1504" loading="eager" decoding="async">
+      </div>
       <div class="pill-row">
         <span class="pill-info">직구 소품 · バルーンライト</span>
       </div>
