@@ -122,6 +122,18 @@
   }
   .dl-note a { color: #6e675f; text-underline-offset: 2px; }
 
+  /* ---------- 도안 → 준비물 미니 바로가기 ---------- */
+  .jump-link {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin-top: 11px; padding: 11px 12px;
+    background: #fdf8ec; color: #2c2825; text-decoration: none;
+    border: 2px dashed #c9bb9a; border-radius: 10px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.3;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .jump-link .arrow { color: #b1553a; font-weight: 800; }
+  .jump-link:active { background: #faeecf; }
+
   /* ---------- 준비물(제휴) 카드 ---------- */
   .shop-card {
     background: #fff; border: 2.5px solid #2c2825; border-radius: 16px;
@@ -157,25 +169,36 @@
 
   .item-row {
     display: flex; align-items: center; gap: 10px;
-    padding: 11px 12px; border: 1.5px solid #e7e2d8; border-radius: 10px;
+    padding: 10px 11px; border: 1.5px solid #e7e2d8; border-radius: 12px;
     background: #faf9f6; margin-bottom: 8px;
   }
   .item-row:last-child { margin-bottom: 0; }
 
+  .item-thumb {
+    flex: 0 0 auto; display: block; width: 54px; height: 54px;
+    border-radius: 10px; object-fit: cover;
+    border: 1.5px solid #e2dbcf; background: #fff;
+  }
+
   .item-text { min-width: 0; flex: 1 1 auto; }
   .item-name {
-    font-size: 13px; font-weight: 700; line-height: 1.35;
-    letter-spacing: -0.2px;
+    font-size: 13px; font-weight: 800; line-height: 1.32;
+    letter-spacing: -0.25px;
   }
-  .item-desc { font-size: 11px; color: #7a736b; line-height: 1.4; margin-top: 3px; }
+  .item-desc { font-size: 11.5px; color: #7a736b; line-height: 1.4; margin-top: 3px; }
 
   .item-btn {
-    flex: 0 0 auto; display: inline-block; white-space: nowrap;
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
+    white-space: nowrap;
     background: #2c2825; color: #fff;
-    font-size: 11.5px; font-weight: 700;
-    padding: 8px 11px; border-radius: 8px;
-    text-decoration: none; transition: background-color .15s ease;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.1;
+    padding: 12px 12px; border-radius: 11px;
+    box-shadow: 2px 2px 0 rgba(44, 40, 37, 0.18);
+    text-decoration: none;
+    transition: background-color .15s ease, transform .08s ease, box-shadow .08s ease;
   }
+  .item-btn .arr { font-size: 11px; line-height: 1; }
+  .item-btn:active { transform: translate(2px, 2px); box-shadow: none; }
 
   .footer {
     text-align: center; font-size: 12px; color: #8c847a;
@@ -211,7 +234,7 @@
   .tab-panel[hidden] { display: none; }
 
   /* ---------- 도안 탭 상단 알약 칩 바로가기 ---------- */
-  #rilakkuma-felt, #popplio-bookmark, #eeveelutions-9set, #keyring-supplies { scroll-margin-top: 76px; }
+  #rilakkuma-felt, #popplio-bookmark, #eeveelutions-9set, #keyring-supplies, #felt-supplies, #stitch-supplies { scroll-margin-top: 76px; }
 
   .chip-nav {
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
@@ -229,6 +252,9 @@
   .chip-ico { font-size: 12.5px; line-height: 1; }
   .chip:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #2c2825; }
   .chip:focus-visible { outline: 2px solid #e25555; outline-offset: 2px; }
+  /* 🛒 준비물 칩만 살짝 버터 옐로 포인트 */
+  .chip-supplies { background: #ffe6a6; }
+  .chip-supplies:active { background: #ffdd85; }
 
   /* ---------- 직구 · 소품 카드 ---------- */
   #lamp { scroll-margin-top: 64px; }
@@ -312,6 +338,8 @@
     .tab { font-size: 14.5px; padding: 10px 8px; }
     .chip { font-size: 13px; padding: 7px 11px; }
     .chip:hover { background: #faf8f4; }
+    .chip-supplies:hover { background: #ffdd85; }
+    .jump-link:hover { background: #faeecf; border-color: #b9a67d; }
     .step-title { font-size: 14.5px; }
     .note { font-size: 12.5px; }
     .lamp-tip { font-size: 12.2px; }
@@ -356,7 +384,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .btn-dl, .item-btn, .tab, .chip, .btn-taobao, .btn-coupang, .copy-btn, .toast { transition: none; }
+    .btn-dl, .item-btn, .tab, .chip, .btn-taobao, .btn-coupang, .copy-btn, .jump-link, .toast { transition: none; }
   }
 </style>
 </head>
@@ -381,7 +409,7 @@
     <a class="chip" href="#rilakkuma-felt"><span class="chip-ico" aria-hidden="true">🧸</span>리락쿠마 펠트</a>
     <a class="chip" href="#popplio-bookmark"><span class="chip-ico" aria-hidden="true">🔖</span>누리공 책갈피</a>
     <a class="chip" href="#eeveelutions-9set"><span class="chip-ico" aria-hidden="true">🧵</span>이브이즈 9종</a>
-    <a class="chip" href="#keyring-supplies"><span class="chip-ico" aria-hidden="true">🛒</span>준비물</a>
+    <a class="chip chip-supplies" href="#keyring-supplies"><span class="chip-ico" aria-hidden="true">🛒</span>준비물</a>
   </nav>
 
   <!-- NEW: 리락쿠마 돋보기 10cm 펠트 도안 (맨 위 · 바로 보이게) -->
@@ -412,6 +440,7 @@
       아이폰은 열린 PDF에서 공유 → <b>파일에 저장</b><br>
       인쇄할 때는 <b>실제 크기(100%) · 페이지 맞춤 해제</b>로 뽑고 5cm 확인 자로 크기를 확인해 주세요.
     </p>
+    <a class="jump-link" href="#felt-supplies"><span aria-hidden="true">🧸</span> 이 도안에 쓴 펠트 준비물 보기 <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 
   <!-- NEW: 누리공 펠트 코너 책갈피 도안 (리락쿠마 바로 아래 · 이브이즈 위) -->
@@ -442,6 +471,7 @@
       아이폰은 열린 PDF에서 공유 → <b>파일에 저장</b><br>
       인쇄할 때는 <b>실제 크기(100%) · 페이지 맞춤 해제</b>로 뽑고 5cm 눈금자로 크기를 확인해 주세요.
     </p>
+    <a class="jump-link" href="#felt-supplies"><span aria-hidden="true">🔖</span> 이 책갈피에 쓴 재료·스티치 가이드 <span class="arrow" aria-hidden="true">→</span></a>
     <p class="lamp-tip" style="margin:12px 0 0"><span class="lamp-tip-ico">💡</span><span>※ 앞면 뒤쪽 자수 실은 두꺼운 종이 덧대어 정리하면 책에 안 걸려요!</span></p>
   </div>
 
@@ -471,6 +501,7 @@
       버튼이 안 열리면 <a href="./eeveelutions_9set_share_tinykkang.pdf" target="_blank" rel="noopener">새 창으로 열기</a> ·
       아이폰은 열린 PDF에서 공유 → <b>파일에 저장</b>
     </p>
+    <a class="jump-link" href="#stitch-supplies"><span aria-hidden="true">🧵</span> 키링 만들 때 쓴 십자수 재료 <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 
   <div class="shop-card" id="keyring-supplies">
@@ -482,100 +513,119 @@
     <p class="affiliate-note"><span class="star">*</span> 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
     <!-- ===== 펠트 준비물 6종 (지현 님 발급 · 2026-12-31 추가) ===== -->
-    <div class="shop-sub">🧸 펠트 준비물</div>
+    <div class="shop-sub" id="felt-supplies">🧸 펠트 준비물</div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-felt-40color.jpg" alt="다온셀렉트 펠트지 40색 세트 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">다온셀렉트 펠트지 비접착 DIY 세트 40색 컬러</div>
-        <div class="item-desc">누리공·리락쿠마 펠트 색 맞추기 좋은 40색 세트</div>
+        <div class="item-name">펠트지 40색 세트</div>
+        <div class="item-desc">누리공·리락쿠마 색 맞추기 딱 좋아요</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jUVVy90jwy"
-         target="_blank" rel="noopener noreferrer sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="펠트지 40색 세트 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-water-pen.jpg" alt="코하스아이디 일제 양면 기화성 수성펜 퍼플 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">코하스아이디 일제 양면 기화성 수성펜 (퍼플, 4개)</div>
-        <div class="item-desc">도안을 펠트에 옮길 때 쓰는 양면 수성펜</div>
+        <div class="item-name">지워지는 보라색 수성펜 (4개)</div>
+        <div class="item-desc">도안 옮겨 그리고 나중에 사라져서 깔끔!</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jUVZgtaTRY"
-         target="_blank" rel="noopener noreferrer sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="지워지는 보라색 수성펜 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-wood-glue.jpg" alt="오공 목공용 접착제 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">오공 목공용 접착제 (1개)</div>
-        <div class="item-desc">펠트 파츠 붙일 때 쓰는 접착제</div>
+        <div class="item-name">오공 목공용 접착제</div>
+        <div class="item-desc">작은 펠트 파츠 붙일 때 필수</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jUV2JaB8fs"
-         target="_blank" rel="noopener noreferrer sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="오공 목공용 접착제 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-mini-scissors.jpg" alt="피스코리아 평화 패치워크 미니 가위 2개 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">피스코리아 평화 패치워크 미니 가위 (2개)</div>
-        <div class="item-desc">작은 파츠 자를 때 좋은 미니 가위</div>
+        <div class="item-name">작은 파츠용 미니 가위 (2개)</div>
+        <div class="item-desc">세밀한 귀·얼굴 오릴 때 잘 들어요</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jUV4ROqhWK"
-         target="_blank" rel="noopener noreferrer sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="작은 파츠용 미니 가위 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-cloud-cotton.jpg" alt="순잠 인형 쿠션 베개 구름솜 1kg 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">순잠 인형 쿠션 베개 구름솜 1kg</div>
-        <div class="item-desc">인형·쿠션 속을 채우는 구름솜</div>
+        <div class="item-name">인형용 구름솜 1kg</div>
+        <div class="item-desc">리락쿠마 같은 입체 인형 속 채우기용</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jUWjt43oDA"
-         target="_blank" rel="noopener noreferrer sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="인형용 구름솜 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-stitch-guide.jpg" alt="클립형 스티치 가이드 3종 세트 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">클립형 스티치 가이드 3종 세트</div>
-        <div class="item-desc">버튼홀 스티치 간격 맞추는 가이드</div>
+        <div class="item-name">릴스에 나온 스티치 가이드 (3종)</div>
+        <div class="item-desc">버튼홀 스티치 간격 맞추는 그 집게!</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jUWIPL2e5I"
-         target="_blank" rel="noopener noreferrer sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="릴스에 나온 스티치 가이드 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
-    <!-- ===== 십자수 준비물 4종 (기존 그대로 유지) ===== -->
-    <div class="shop-sub">🧵 십자수 준비물</div>
+    <!-- ===== 십자수 준비물 4종 (기존 링크 그대로 유지) ===== -->
+    <div class="shop-sub" id="stitch-supplies">🧵 십자수 준비물</div>
 
-    <!-- 쿠팡 파트너스 단축 링크 4종 (지현 님 발급) -->
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-plastic-canvas.jpg" alt="조이십자수 국산 플라스틱 원단 A4 사이즈 흰색 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">국산 플라스틱 원단 (A4 사이즈)</div>
+        <div class="item-name">플라스틱 원단 (A4)</div>
         <div class="item-desc">가위로 잘라도 안 풀리는 키링용 판</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jswR8UV7oi"
-         target="_blank" rel="noopener nofollow sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="플라스틱 원단 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-dmc-thread.jpg" alt="DMC 프랑스 자수실 25색 세트 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
         <div class="item-name">DMC 25번 자수실 세트</div>
-        <div class="item-desc">기본 컬러 한 번에 모으기 좋은 구성</div>
+        <div class="item-desc">기본 컬러 한 번에 모으기 좋아요</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jswYs1XQv6"
-         target="_blank" rel="noopener nofollow sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="DMC 25번 자수실 세트 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-keyring-rings.jpg" alt="프렌티 컬러 군번줄 키링 고리 세트 120개 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">컬러 군번줄 키링 고리 세트 (120개)</div>
-        <div class="item-desc">포켓몬 색감에 맞춰 달기 좋은 고리</div>
+        <div class="item-name">컬러 군번줄 키링 고리 (120개)</div>
+        <div class="item-desc">캐릭터 색감에 맞춰 달기 좋은 고리</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jsw3penBCu"
-         target="_blank" rel="noopener nofollow sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="컬러 군번줄 키링 고리 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="item-row">
+      <img class="item-thumb" src="./img/supply-mini-felt.jpg" alt="투데이리빙 미니 칼라 펠트지 40종 x 2p 세트 상품 사진" width="54" height="54" loading="lazy" decoding="async">
       <div class="item-text">
-        <div class="item-name">미니 칼라 펠트지 40종 세트</div>
-        <div class="item-desc">뒷면 깔끔하게 마감하는 부자재</div>
+        <div class="item-name">뒷면 마감용 미니 펠트지 (40종)</div>
+        <div class="item-desc">십자수 뒷면 깔끔하게 마감!</div>
       </div>
       <a class="item-btn" href="https://link.coupang.com/a/jsw6DhY3wq"
-         target="_blank" rel="noopener nofollow sponsored">보러가기</a>
+         target="_blank" rel="noopener noreferrer sponsored"
+         aria-label="뒷면 마감용 미니 펠트지 쿠팡에서 보기 (새 창)">보기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
   </div>
 
